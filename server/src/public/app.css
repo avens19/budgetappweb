@@ -295,6 +295,7 @@ body {
 }
 
 .btn--icon:hover { background: var(--surface-container); filter: none; }
+.btn--icon.btn--on { color: var(--primary); background: var(--surface-container); }
 
 .btn--block {
     width: 100%;

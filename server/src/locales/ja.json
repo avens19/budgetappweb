@@ -193,6 +193,7 @@
   "week.empty.body": "今週に追加した支出がここに表示されます。",
   "week.empty.title": "まだ支出はありません",
   "week.jump": "週を選ぶ",
+  "week.newestFirst": "新しい順",
   "week.next": "翌週",
   "week.previous": "前週"
 }

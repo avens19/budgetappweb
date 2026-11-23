@@ -2,7 +2,7 @@
             <div class="appbar__titles">
                 <h1 class="appbar__title"><a href="/Budget/<%= budget.UniqueId %>"><%= budget.Name || "Weekly Budget" %></a></h1>
             </div>
-            <div class="appbar__actions"><button class="btn btn--text" data-bind="click: goToday, visible: !isCurrentWeek()"><%= t('action.today') %></button>
+            <div class="appbar__actions"><button type="button" class="btn btn--icon" data-bind="click: toggleNewestFirst, css: { 'btn--on': newestFirst }, attr: { 'aria-pressed': newestFirst() ? 'true' : 'false' }" title="<%= t('week.newestFirst') %>" aria-label="<%= t('week.newestFirst') %>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 17.01V10h-2v7.01h-3L15 21l4-3.99h-3zM9 3L5 6.99h3V14h2V6.99h3L9 3z"/></svg></button><button class="btn btn--text" data-bind="click: goToday, visible: !isCurrentWeek()"><%= t('action.today') %></button>
     <a class="btn btn--icon" href="/Budget/<%= budget.UniqueId %>/Edit" title="<%= t('editBudget.title') %>" aria-label="<%= t('editBudget.title') %>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zM15 9h2V7h4V5h-4V3h-2v6z"/></svg></a></div>
 <%- include('partials/afterbar') %>
 <%# Stepping a week at a time is fine for last week and useless for last
@@ -141,11 +141,25 @@
                 return t('js.weekDaysLeft').replace('{days}', daysLeft);
             });
 
+            // Most recent first, remembered in this browser. Off by default,
+            // which keeps the oldest-first order the week has always had.
+            var NEWEST_KEY = 'week:newestFirst';
+            var storedNewest = false;
+            try { storedNewest = localStorage.getItem(NEWEST_KEY) === '1'; } catch (e) { /* private mode */ }
+            this.newestFirst = ko.observable(storedNewest);
+            this.toggleNewestFirst = function () {
+                var next = !self.newestFirst();
+                self.newestFirst(next);
+                try { localStorage.setItem(NEWEST_KEY, next ? '1' : '0'); } catch (e) { /* private mode */ }
+            };
+
             // Expenses grouped under a heading per day, as on the phone.
             this.days = ko.computed(function () {
                 var groups = [];
                 var byKey = {};
-                var list = self.expenses();
+                // Reversed as a whole, so the days and the rows within each flip together.
+                var list = self.expenses().slice();
+                if (self.newestFirst()) { list.reverse(); }
 
                 for (var i = 0; i < list.length; i++) {
                     var e = list[i];

@@ -193,6 +193,7 @@
   "week.empty.body": "이번 주에 추가한 지출이 여기에 표시돼요.",
   "week.empty.title": "아직 지출이 없어요",
   "week.jump": "특정 주로 이동",
+  "week.newestFirst": "최신순",
   "week.next": "다음 주",
   "week.previous": "지난주"
 }

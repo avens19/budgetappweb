@@ -193,6 +193,7 @@
   "week.empty.body": "你为本周添加的支出会显示在这里。",
   "week.empty.title": "还没有支出",
   "week.jump": "跳到某一周",
+  "week.newestFirst": "最新优先",
   "week.next": "下一周",
   "week.previous": "上一周"
 }
